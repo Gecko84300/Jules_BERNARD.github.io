@@ -1,0 +1,23 @@
+/* --- À propos : bloc bleu en haut, 4 cartes en dessous --- */
+.about { display: flex; flex-direction: column; gap: var(--space-xl); }
+
+.about-intro { padding: var(--space-xl); border-radius: 21px; background: var(--primary-base); color: var(--white); }
+.about-intro p { margin: 0 0 var(--space-md); line-height: 1.6; text-align: left; }
+.about-lead { font-size: var(--fs-base); font-weight: 600; color: var(--accent-base); }
+.about-cta { display: inline-block; margin-top: var(--space-sm); padding: 12px var(--space-lg); border-radius: var(--btn-rad); background: var(--accent-base); color: var(--primary-base); font-weight: 700; text-decoration: none; transition: background .2s ease; }
+.about-cta:hover { background: var(--accent-hover); }
+
+.about-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-lg); padding: 0; margin: 0; list-style: none; }
+.about-card { display: flex; flex-direction: column; gap: var(--space-sm); padding: var(--space-lg); border-radius: 21px; border-top: var(--space-xs) solid var(--accent-base); background: var(--white); color: var(--primary-base); box-shadow: 0 4px 15px rgb(0 0 0 / .05); transition: transform .2s ease; }
+.about-card:hover { transform: translateY(-4px); }
+.about-card h3, .about-card p { margin: 0; text-align: left; }
+.about-card h3 { font-size: 1.4rem; line-height: 1.25; }
+.about-card p { font-size: var(--fs-reg); line-height: 1.5; }
+.about-icon { font-size: var(--fs-md); line-height: 1; }
+
+@media (min-width: 1024px) {
+    .about-cards { grid-template-columns: repeat(4, 1fr); }
+}
+@media (max-width: 600px) {
+    .about-cards { grid-template-columns: 1fr; }
+}

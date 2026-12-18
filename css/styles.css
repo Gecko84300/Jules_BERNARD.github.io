@@ -5,6 +5,7 @@
 @import url(sections/project.css);
 @import url(sections/root.css);
 @import url(sections/formations.css);
+@import url(sections/about.css);
 
 /* Reset CSS = Permet de réinitialiser les styles par défaut */
 @layer reset {
