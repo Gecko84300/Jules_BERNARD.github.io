@@ -1,0 +1,419 @@
+@import url(sections/header.css);
+@import url(sections/bento.css);
+@import url(sections/footer.css);
+@import url(sections/skills.css);
+@import url(sections/project.css);
+@import url(sections/root.css);
+@import url(sections/formations.css);
+
+/* Reset CSS = Permet de réinitialiser les styles par défaut */
+@layer reset {
+    *, *::before, *::after { box-sizing: border-box; }
+    h1, h2, h3, h4, p { margin: 0; }
+    h1, h2, h3, h4 { font-weight: 500; }
+}
+
+@layer base {
+        /* Police utilisée pour le site et sa taille */
+        html {
+        font-family: "DM Sans", sans-serif;
+        /* Interligne pour les paragraphes*/
+        line-height: 1.3;
+      }
+      body {
+        /* Marge entre la page et le bord du body */
+        /* C'est l'espace entre le contenu et le bord du body */
+        padding: 0px;
+        /* Couleur du texte */
+        color: var(--text-color, inherit);
+        /* Couleur du fond */
+        font-size: var(--fs-reg);
+        /* Couleur du fond */
+        background: var(--off-white); 
+      }
+      section {
+        max-width: 100%; 
+        margin: 0 auto;
+        height: 100%;
+        }
+      h1, h2{
+        /* Couleur du texte où il teste le parent*/
+        color: var(--primary-base, inherit);
+        font-size: var(--heading-font-size, var(--fs-md));
+        line-height: 1.1;
+        /* Permet de gérer le retour à la ligne pour les titres */
+        text-wrap: balance;
+        margin: 48px;
+      }
+      h3, h4{
+        /* Couleur du texte où il teste le parent*/
+        color: var(--primary-base, inherit);
+        font-size: var(--fs-base);
+        line-height: 1.1;
+        margin-bottom: var(--space-sm);
+      }
+      h1 span, h2 span {
+        display: var(--heading-span-display, inline);
+        color: var(--heading-span-foreground, var(--black));
+        font-size: var(--heading-span-font-size, inherit);
+        font-style: var(--heading-span-style, normal);
+        align-content: var(--bento-card-vertical-alignment, center);
+        justify-items: var(--bento-card-horizontal-alignment, center);
+      }
+      
+      p {
+       align-content: center;
+       text-align: center;
+      }
+
+/* AJOUT PERSO BOUTON */
+      img{
+        max-width: 200px;
+        height: auto;
+        display: flex;
+        /* flex-direction: column;
+        align-items: center;
+        justify-content: center; */
+        object-fit: contain;
+        background-color: #fff; /* Fond blanc pour faire ressortir le logo si besoin */
+        border-radius: 5px;
+        padding: 8px;
+      }
+}
+
+button {
+  color: var(--white);
+  background-color: var(--primary-base);
+  border: var(--space-xs);
+  border-color: var(--accent-base);
+  border-radius: var(--btn-rad);
+  padding: var(--space-sm);
+  font-size: var(--fs-reg);
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: var(--accent-hover);
+}
+
+/* --- Grille Classique pour les Formations et Expériences --- */
+.formations-grid {
+    display: grid;
+    /* Crée des colonnes automatiques d'au moins 350px de large */
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: var(--space-lg);
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Style de base pour les cartes à l'intérieur */
+.formations-grid > div {
+    background-color: var(--bento-card-surface, var(--white));
+    padding: var(--space-xl);
+    border-radius: var(--space-md);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    /* On aligne le contenu en haut pour que ce soit propre */
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+}
+
+.container {
+    margin: 20px;
+    padding: 0px;
+}
+
+.profile-image {
+    width: 250px;
+    height: 250px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-top: 20px;
+}
+
+/* --- Section À propos --- */
+.about {
+    /* On active Flexbox */
+    display: flex; 
+    /* On met l'espace maximum entre le texte à gauche et l'image à droite */
+    justify-content: space-between; 
+    /* On aligne le texte et l'image au centre verticalement */
+    align-items: center; 
+    padding-top: 80px;
+}
+
+.about-text {
+    /* Permet au texte de prendre l'espace restant */
+    flex: 1; 
+    text-align: left;
+}
+
+.about h1 {
+    font-size: 3rem;
+    margin-bottom: 5px; /* Réduit un peu l'espace sous le titre */
+}
+
+.about .subtitle {
+    font-size: 1.5rem;
+    color: var(--secondary-color);
+    margin-bottom: 0;
+}
+
+.formation-container {
+    display: flex;
+}
+
+/* --- Grille pour les cartes --- */
+.grid-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+}
+
+.card {
+    background: var(--card-background);
+    border-radius: 8px;
+    padding: 25px;
+    box-shadow: var(--shadow);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+}
+
+.card h3 {
+    color: var(--secondary-color);
+    margin-bottom: 10px;
+}
+
+.card p {
+    margin-bottom: 10px;
+}
+
+.card .meta {
+    font-size: 0.9rem;
+    color: #666;
+    font-style: italic;
+}
+
+
+/* =========================================
+   RESPONSIVE DESIGN (Tablettes & Mobiles)
+   ========================================= */
+
+/* --- 1. TABLETTES (Écrans de moins de 1024px) --- */
+@media screen and (min-width: 768px) {
+  
+
+  .header{
+     display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .burger-label{
+    display:none;
+  }
+
+  /* --- LE LOGO --- */
+  .navbar .logo {
+    width: 48px;
+    height: 48px;
+    left: 35px;
+    position: absolute;
+  }
+
+  /* --- LE MENU CENTRAL (Style Pilule) --- */
+  .navbar{
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .nav-links {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+    list-style: none;
+    background-color: var(--accent-base); /* Le fond blanc de la pilule globale */
+    padding: 6px; /* Espace intérieur pour englober les liens */
+    border-radius: 50px; /* Arrondi maximal */
+    gap: 3px; /* Espace entre chaque lien */
+    margin: 5px;
+  }
+
+  .nav-links li {
+    padding: 10px 24px;
+    border-radius: 50px;
+    color: var(--bg-dark); /* Texte foncé sur fond blanc */
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.2s ease;
+  }
+
+  /* L'état "Actif" (Home) */
+  .navbar .nav-links li.active {
+    background-color: var(--accent-lime); /* Fond vert fluo */
+    color: var(--bg-dark);
+  }
+
+  /* Effet au survol des autres liens */
+  .navbar .nav-links li:hover:not(.active) {
+    background-color: rgba(0, 0, 0, 0.05); /* Léger fond gris au survol */
+  }
+
+  /* --- LE BOUTON DE DROITE --- */
+  .navbar .btn-outline {
+    background-color: transparent;
+    color: var(--bg-dark); /* Texte sombre (si la navbar globale est sur fond clair) ou blanc selon votre fond */
+    background-color: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 12px 24px;
+    border-radius: 50px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+  }
+
+  .navbar .btn-outline:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--primary-base);  
+  }
+
+/* Bento grid */
+  .bento-grid {
+    display: grid; 
+    /* 1 seule colonne qui prend 100% de l'espace */
+    gap: 20px;
+    grid-template-areas:
+      "one one"
+      "two three"
+      "four six"
+      "four seven"
+      "five eight";
+  }
+  
+  .icon-menu{
+  display: none;
+  }
+}
+
+/* --- 2. Ordinateurs portable  --- */
+@media (min-width: 1024px) {
+  
+  body {
+    min-width: 400px; /* Assure que le site ne devienne pas trop étroit */
+    overflow-x: auto; /* Permet le défilement horizontal si nécessaire */
+  }
+  
+  h2 {
+        font-size: var(--fs-lg);
+    }
+
+  h3 {
+    font-size: var(--fs-md);
+  }
+
+  h4 {
+    font-size: var(--fs-base);
+  }
+    
+    /* 1. On garde le conteneur principal en ligne */
+    header .container {
+        flex-direction: row; /* Modifié de column à row */
+        justify-content: space-between; /* Pour espacer le logo et la nav */
+        align-items: center; /* Pour aligner verticalement */
+    }
+    
+    header nav {
+        margin-top: 0; /* Enlevé la marge pour éviter les décalages */
+    }
+
+  h5 {
+    font-size: var(--fs-base);
+  }
+
+  li {
+    font-size: var(--fs-base);
+  }
+  
+  button {
+    font-size: var(--fs-base);
+  }
+/* Project */
+  .dashboard-container {
+      display: grid;
+      grid-template-columns: 280px 1fr; /* Largeur fixe pour la sidebar, le reste pour le dashboard */
+      gap: var(--space-md);
+      padding: var(--space-md);
+      background-color: var(--accent-base);
+      border-radius: var(--space-sm);
+    }
+  
+  /* KPI */
+  .kpi-container {
+    display: flex;
+    flex-wrap: wrap; 
+    gap: var(--space-md);
+    margin-bottom: var(--space-md);
+  }
+
+  .kpi-card-project {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    flex-wrap: wrap; 
+    width: 100%;
+    background-color: var(--white);
+    border-radius: var(--space-sm);
+    padding: var(--space-md);
+  }
+  
+  /* Carousel */
+   .carousel-slide.active {
+    display: grid;
+    grid-template-columns: 1fr; 
+    gap: var(--space-md);
+    align-items: center;
+    margin-bottom: var(--space-md);
+  }
+
+  /* Bento Grid */
+
+  .bento-grid {
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-areas:
+      "one one one two two two"
+      "three three four four five five"
+      "three three six six five five"
+      "seven seven seven eight eight eight";
+  }
+  .bento-grid > :nth-child(n+9) {
+    grid-column: span 2;
+  }
+
+  .icon-menu{
+  display: flex;
+  right: var(--space-base);
+  position: absolute;
+  }
+}
+

@@ -1,0 +1,52 @@
+:root {
+    /* --- COULEUR PRINCIPALE (La famille des bleus) --- */
+    --primary-base: hsl(211.765, 43%, 16%);     /* Ton bleu nuit profond */
+    --primary-subdued: hsl(212, 20%, 45%);      /* Ton ancien --accent-base (Gris-bleu) */
+    --primary-electric: hsl(212, 100%, 55%);    /* Bleu éléctrique */
+
+    /* --- COULEUR D'ACCENT (La famille des oranges) --- */
+    --accent-base: hsl(32.615, 88%, 57%);       /* Ton orange principal */
+    --accent-hover: hsl(33, 88%, 47%);          /* Orange plus sombre au survol */
+    --accent-light: hsl(33, 88%, 90%);          /* Fond orange pastel pour les tags */
+
+    /* --- NEUTRES --- */
+    --white: hsl(0, 0%, 100%);
+    --off-white: hsl(0, 0%, 96%);
+    --black: hsl(0, 0%, 7%);
+
+    /* --- TYPOGRAPHIE --- */
+    --fs-xs: 0.75rem;
+    --fs-reg: 1rem;
+    --fs-base: 1.5rem;
+    --fs-md: 2.25rem;
+    --fs-lg: 3rem;
+    --fs-xl: 4rem;
+
+    --space-xs: 4px;
+    --space-sm: 8px;
+    --space-md: 16px;
+    --space-base: 20px;
+    --space-lg: 24px;
+    --space-xl: 32px;
+    --space-xxl: 48px;
+    --space-navbar: 85px;
+
+    /* Radius */
+    --phone-rad: 40px;
+    --btn-rad: 15px;
+
+    /* Burger button */
+    --burger-width: 30px;
+    --burger-height: 21px;
+
+    /* Couleurs badges skills */
+    --badge-powerbi: hsl(46, 78%, 53%);
+    --badge-photoshop: hsl(207, 100%, 10%);
+    --badge-illustrator: hsl(0, 100%, 10%);
+    --badge-python: hsl(206, 52%, 42%);
+    --badge-excel: hsl(147, 78%, 26%);
+
+    /* Couleur polices des badges skills */
+    --font-illustrator: hsl(36, 100%, 48%);
+    --font-python: hsl(49, 100%, 67%);
+}

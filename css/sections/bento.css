@@ -1,0 +1,193 @@
+  /* Layout = Styles pour la mise en page de la grille Bento */
+@layer layout {
+  
+
+  .bento-grid {
+    display: grid; /* Active le mode Grille */
+    gap: 24px; /* Crée un espace de 24px entre chaque case */
+    max-inline-size: 1500px; /* Largeur maximale de la grille (équivalent à max-width) */
+    /* Grille Mobile */
+    grid-template-areas: 'one' 'two' 'three' 'four' 'five' 'six' 'seven' 'eight';
+  }
+
+  /* Base pour toutes les cartes */
+  /* > * signifie "tous les enfants directs" de .bento-grid */
+  .bento-grid > * {
+    color: var(--bento-card-foreground, var(--black));
+    background-color: var(--bento-card-surface, var(--white));
+    padding: var(--bento-card-padding, 32px);
+    border-radius: var(--bento-card-border-radius, 21px);
+    overflow: clip;
+    display: grid;
+    gap: var(--bento-card-gap, 16px);
+    align-content: var(--bento-card-vertical-alignment, center);
+    justify-items: var(--bento-card-horizontal-alignment, center);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+    transition: transform 0.2s ease;
+  }
+
+  .bento-grid > *:hover {
+    transform: translateY(-4px);
+  }
+
+  /* Carte 1 : Hero */
+  .bento-grid > :nth-child(1) {
+    grid-area: one;
+    size: var(--fs-lg);
+    --heading-span-foreground: var(--accent-base);
+    --bento-card-foreground: var(--white);
+    --bento-card-surface: var(--primary-base);
+    --bento-card-padding: var(--space-base);
+    --bento-card-horizontal-alignment: center;
+    --heading-span-display: center;
+  }
+
+  /* Carte 2 */
+  .bento-grid > :nth-child(2) { 
+    grid-area: two; 
+  --bento-card-horizontal-alignment: center;
+  --heading-span-foreground: var(--primary-base);
+  }
+
+  /* Carte 3 */
+  .bento-grid > :nth-child(3) {
+    grid-area: three;
+    --bento-card-surface: var(--accent-base);
+    --bento-card-foreground: var(--white);
+    --heading-span-foreground: var(--primary-base);
+    --heading-span-font-size: var(--fs-md);
+  }
+
+  /* Carte 4 */
+  .bento-grid > :nth-child(4) {
+    grid-area: four;
+    --bento-card-surface: var(--primary-electric);
+    --bento-card-foreground: var(--white);
+    --heading-span-foreground: var(--primary-base);
+  }
+
+  /* Carte 5 */
+  .bento-grid > :nth-child(5) {
+    grid-area: five;
+    --bento-card-foreground: var(--white);
+    --bento-card-surface: var(--primary-base);
+    --heading-span-foreground: var(--accent-base);
+  }
+
+  /* Carte 6 */
+  .bento-grid > :nth-child(6) {
+    grid-area: six;
+    --heading-span-display: block;
+    --heading-span-font-size: var(--fs-md);
+    --heading-span-foreground: var(--primary-base);
+  }
+
+  /* Carte 7 */
+  .bento-grid > :nth-child(7) {
+    grid-area: seven;
+    --heading-span-foreground: var(--primary-base);
+    --bento-card-surface: var(--accent-subdued);
+  }
+
+  /* Carte 8 */
+  .bento-grid > :nth-child(8) {
+    grid-area: eight;
+    --bento-card-surface: var(--accent-base);
+  }
+
+  /* --- GESTION DES CARTES > 8 (La Grille Implicite) --- */
+  .bento-grid > :nth-child(n+9) {
+    grid-area: auto; /* Annule le système de zones nommées */
+    grid-column: span 4; /* Sur PC, on décide qu'elles prennent toute la largeur par défaut */
+    --bento-card-surface: var(--white);
+    border: 2px dashed var(--primary-subdued);
+  }
+  
+  .bento-grid > * h2,
+  .bento-grid > * h2 span {
+    text-align: center;
+    width: 100%;
+    
+    /* Au cas où le H2 ou le span utiliserait display: flex dans votre code HTML */
+    justify-content: center; 
+  }
+}
+
+/* --- Expérience détaillée --- */
+/* Style de la modale elle-même (la "carte" blanche) */
+#modale-experience {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border: var(--space-sm) solid; 
+    border-color: var(--accent-base) ;
+    border-radius: var(--phone-rad); /* Bords arrondis comme sur votre maquette */
+    padding: var(--space-md);
+    width: 100%;
+    height: 100%;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+#modale-experience[open] {
+    display: flex;
+}
+
+
+/* L'arrière-plan qui assombrit le reste du site */
+#modale-experience::backdrop {
+    background-color: rgba(0, 0, 0, 0.6); /* Noir transparent à 60% */
+    backdrop-filter: blur(4px); /* Petit effet de flou optionnel sur le fond */
+}
+
+/* Style basique pour le bouton de fermeture */
+#btn-fermer {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    float: right;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    color: #666;
+}
+
+#btn-fermer:hover {
+    color: #000;
+}
+
+@media screen and (min-width: 768px) {
+
+  #modale-experience {
+    padding: var(--space-xs);
+  }
+
+  .logo-modale{
+    max-width: 300px;
+    max-height: 200px;
+    height: auto;
+    left: 30px;
+    top: 30px;
+    margin-bottom: var(--space-md);
+  }
+
+  .metadata-modale{
+    font-size: var(--fs-base);
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .bento-grid{
+    max-width: 1900px; /* À ajuster selon la taille de ton design */
+    margin: 0 auto;
+  }
+
+  .bento-grid h2 {
+    font-size: var(--fs-lg);
+  }
+
+  .bento-grid p {
+    font-size: var(--fs-base);
+  }
+}
+

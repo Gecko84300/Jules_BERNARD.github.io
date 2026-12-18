@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="512"
+   height="512"
+   viewBox="0 0 512 512"
+   version="1.1"
+   id="svg1"
+   inkscape:version="1.4.3 (0d15f75, 2025-12-25)"
+   sodipodi:docname="JB_icon.svg"
+   inkscape:export-filename="JB_icon.svg"
+   inkscape:export-xdpi="96"
+   inkscape:export-ydpi="96"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="px"
+     showguides="true"
+     inkscape:zoom="0.55726091"
+     inkscape:cx="18.842161"
+     inkscape:cy="69.985171"
+     inkscape:window-width="940"
+     inkscape:window-height="1032"
+     inkscape:window-x="972"
+     inkscape:window-y="4"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="layer1">
+    <sodipodi:guide
+       position="141.76483,432.14513"
+       orientation="0,-1"
+       id="guide1"
+       inkscape:locked="false" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1" />
+  <g
+     inkscape:label="Calque 1"
+     inkscape:groupmode="layer"
+     id="layer1">
+    <rect
+       style="fill:#172638;stroke-width:0.949;stroke-dasharray:none;fill-opacity:1"
+       id="rect1"
+       width="512"
+       height="512"
+       x="-7.1054274e-15"
+       y="0"
+       rx="0"
+       ry="0" />
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:426.789px;font-family:'Rabbid Highway Sign II';-inkscape-font-specification:'Rabbid Highway Sign II';writing-mode:lr-tb;direction:ltr;fill:#f2992f;stroke-width:35.5658;fill-opacity:1"
+       x="14.897411"
+       y="431.04861"
+       id="text1"><tspan
+         sodipodi:role="line"
+         id="tspan1"
+         x="14.897411"
+         y="431.04861"
+         style="stroke-width:35.5658;fill:#f2992f;fill-opacity:1">J</tspan></text>
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:344.522px;font-family:'Rabbid Highway Sign II';-inkscape-font-specification:'Rabbid Highway Sign II';writing-mode:lr-tb;direction:ltr;fill:#f2992f;fill-opacity:1;stroke-width:28.7102"
+       x="243.04379"
+       y="383.88156"
+       id="text1-8"><tspan
+         sodipodi:role="line"
+         id="tspan1-2"
+         x="243.04379"
+         y="383.88156"
+         style="fill:#f2992f;fill-opacity:1;stroke-width:28.7102">B</tspan></text>
+  </g>
+</svg>

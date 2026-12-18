@@ -1,0 +1,169 @@
+.nav-links{
+  display: none;
+}
+
+/* --- Header --- */
+  .header {
+    display: flex;
+    flex-direction: row;
+    justify-content: right;
+    align-items: center;
+    width: 100%;
+    background-color: var(--primary-base);
+    height: var(--space-navbar);
+    position: sticky; /* Garde toujours la navbar d'affiché*/
+    top: 0; 
+    z-index: 1000; 
+  }
+
+/* --- LE LOGO --- */
+  .logo {
+  width: var(--space-xxl);
+  height: var(--space-xxl);
+  left: var(--space-base);
+  position: absolute;
+}
+
+/* Burger button */
+.burger-checkbox {
+  display: none;
+}
+
+/* Le menu hors écran par défaut */
+.nav-menu {
+  position: fixed;
+  top: 0;
+  right: -100%; 
+  width: 250px;
+  height: 100vh;
+  background-color: var(--primary-base);
+  transition: right 0.3s ease-in-out;
+  padding: 0 30px 40px 30px;
+}
+
+.nav-menu ul {
+  list-style: none;
+  height: 100%;
+  padding: var(--space-sm);
+  margin: var(--space-sm); 
+}
+
+.nav-menu li {
+  margin-bottom: var(--space-sm);
+  list-style: none;
+}
+
+.nav-menu a {
+  color: var(--white);
+  margin: var(--space-sm);
+  font-weight: 500;
+  list-style: none;
+  text-decoration: none;
+}
+
+.nav-menuV2{
+  display: none;
+}
+
+/* État par défaut (Burger) */
+.burger-label::before {
+  display: block;
+  user-select: none;
+  cursor: pointer;
+  margin-right: var(--space-md);
+  position: relative;
+  z-index: 100;
+  content: "≡"; /* Insère le symbole Burger */
+  font-size: var(--fs-md); /* Ajuste la taille selon tes besoins */
+  color: var(--accent-base); /* Utilise ta couleur orange */
+}
+
+/* État quand on clique (Croix) */
+/* Le "+" cible le label situé juste après l'input checkbox coché */
+#burger-toggle:checked + .burger-label::before {
+  content: "×"; /* Remplace par une croix */
+}
+
+/* ✨ LA MAGIE EST ICI ✨ */
+/* Si la checkbox est cochée, on cible l'élément .nav-menu qui suit et on l'affiche */
+.burger-checkbox:checked ~ .nav-menu {
+  display:block;
+  right: 0;
+}
+
+/* --- 5. Les animations au survol (Hover) --- */
+/* Le texte devient orange quand la souris passe dessus */
+.nav-menu a:hover {
+  color: var(--accent-base);
+  list-style: none;
+  transition: color 0.3s ease;
+}
+
+/* La barre de soulignement cachée par défaut (largeur 0) */
+.nav-menu a::after {
+  content: '';
+  position: absolute;
+  width: 0;
+  height: 2px;
+  bottom: 0;
+  left: 0;
+  background-color: var(--accent-base);
+  transition: width 0.3s ease-in-out; /* Animation fluide de la largeur */
+}
+
+/* La barre s'étire à 100% de la largeur du mot au survol */
+.nav-menu a:hover::after {
+  width: 100%;
+}
+
+/* Icone liens externes */
+.icon-menu{
+  display: none;
+}
+
+.icon-nav-menu {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+}
+
+.linkedin-icon {
+  width: var(--space-xl);
+  height: var(--space-xl);
+  background-image: url('../assets/img/logo_header/linkedin-white.png');
+  
+  /* Les 3 lignes magiques pour gérer la taille */
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  
+  cursor: pointer;
+  transition: background-image 0.3s ease;
+
+  margin: var(--space-xs);
+}
+
+.linkedin-icon:hover {
+  background-image: url('../assets/img/logo_header/linkedin-orange.png'); /* Ton image au survol */
+}
+
+.github-icon {
+  width: var(--space-xl);
+  height: var(--space-xl);
+  background-image: url('../assets/img/logo_header/github-white.png');
+  
+  /* Les 3 lignes magiques pour gérer la taille */
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+  
+  cursor: pointer;
+  transition: background-image 0.3s ease;
+
+  margin: var(--space-xs);
+}
+
+.github-icon:hover {
+  background-image: url('../assets/img/logo_header/github-orange.png'); /* Ton image au survol */
+}

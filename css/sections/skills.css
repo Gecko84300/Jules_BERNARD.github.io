@@ -1,0 +1,75 @@
+/* Conteneur principal des compétences */
+.skills-container {
+    display: flex;
+    flex-direction:row;
+    justify-content: center;
+    flex-wrap: wrap; /* Permet aux compétences de passer à la ligne si nécessaire */
+    padding: var(--fd-reg);
+    background-color: var(--primary-base);
+    border-radius: var(--space-md);
+    box-shadow: var(--shadow);
+  }
+
+/* Espacement entre chaque compétence */
+.skill {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: max-content;
+    margin: 15px; 
+}
+
+.skill:last-child {
+    margin-bottom: 0;
+}
+
+.skill-logo {
+    width: 80px;
+    height: 80px;
+    margin-bottom: 10px;
+}
+
+/* Style du texte (Nom et Pourcentage) */
+.skill-name {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+}
+
+.skill-percent {
+    font-weight: normal;
+    color: var(--white);
+    margin-left: 5px;
+}
+
+/* Fond de la barre de progression */
+.progress-bar {
+    width: 100px;
+    height: 10px;
+    background-color: var(--accent-base);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Jauge de progression avec animation */
+.progress-fill {
+    height: 100%;
+    background-color: var(--primary-color);
+    border-radius: 8px;
+    width: 0; /* Point de départ de l'animation */
+    /* L'animation dure 1.2s avec un effet de ralentissement à la fin */
+    animation: fillBar 1.2s ease-out forwards;
+    transform-origin: left;
+}
+
+/* Animation CSS */
+@keyframes fillBar {
+    0% {
+        width: 0;
+    }
+    /* La largeur finale est définie directement dans le HTML via le style inline */
+}

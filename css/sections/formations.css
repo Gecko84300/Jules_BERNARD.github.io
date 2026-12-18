@@ -1,0 +1,98 @@
+.timeline-item {
+    display: flex;
+    flex-direction: column;     /* Empile le logo et le texte verticalement */
+    align-items: center;        /* Centre les éléments horizontalement */
+    text-align: center;         /* Centre le texte */
+    
+    /* Esthétique basée sur l'image et tes préférences */
+    border: var(--space-sm) solid var(--accent-base);  /* Bordure orange */
+    background-color: var(--white);
+    padding: var(--space-lg);
+    font-family: sans-serif;    /* Style minimaliste */
+    color: var(--primary-base);             /* Bleu foncé */
+    max-width: 800px;
+    margin-bottom: 3rem;
+    transition: transform 0.3s ease;
+}
+
+
+.timeline-item:hover {
+  transform: translateX(10px);
+}
+
+.timeline-logo{
+  max-width: 200px;
+  max-height: 100px;
+  height: auto;
+}
+
+.timeline {
+  position: relative;
+  max-width: 800px;
+  margin: 0 auto;
+  padding-left: 2rem;
+}
+
+/* La ligne verticale de la timeline */
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  height: 100%;
+  background-color: rgba(242, 153, 47, 0.3); /* Orange transparent */
+}
+
+/* La puce (le point) sur la ligne */
+.timeline-dot {
+  position: absolute;
+  left: -2.35rem; /* Centré sur la ligne */
+  top: 0.2rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: var(--dark-blue);
+  border: 1px solid var(--orange-accent);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.timeline-item:hover .timeline-dot {
+  background-color: var(--orange-accent);
+  box-shadow: 0 0 10px var(--orange-accent);
+}
+
+.timeline-date {
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: var(--orange-accent);
+  margin-bottom: 0.5rem;
+}
+
+.timeline-content h3 {
+  margin: 0 0 0.2rem 0;
+  font-size: 1.3rem;
+  color: var(--text-light);
+}
+
+.timeline-content h4 {
+  margin: 0 0 1rem 0;
+  font-size: 1rem;
+  color: var(--text-muted);
+  font-weight: normal;
+}
+
+.timeline-content p {
+  line-height: 1.6;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+@media screen and (min-width: 768px) {
+
+  .timeline-logo{
+    max-width: 300px;
+    max-height: 200px;
+    height: auto;
+  }
+}

@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jules BERNARD - Portfolio</title>
+    <link rel="stylesheet" href="css/styles.css"> 
+</head>
+<body>
+    <header class="header">    <!-- Les class permettent de styliser le header et de le rendre responsive -->
+        <img src="css/assets/img/JB_icon.png" alt="Logo de Jules BERNARD" class="logo">
+
+        <input type="checkbox" id="burger-toggle" class="burger-checkbox">
+
+        <label for="burger-toggle" class="burger-label">
+        </label>
+
+        <nav class="nav-menu">
+            <ul>
+                <li><a href="#about">À propos</a></li>
+                <li><a href="#experiences">Expériences</a></li> 
+                <li><a href="#formations">Formations</a></li>
+                <li><a href="#skills">Compétences</a></li>
+                <li><a href="#projects">Projets</a></li>
+                <li><a href="#contact">Me contacter</a></li>
+            </ul>
+            <div class="icon-nav-menu">
+                <a href="https://www.linkedin.com/in/jules-bernard-47b5b8240/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B5PjCiCEsTT6tDMPFNLMVxA%3D%3D" target="_blank" rel="noopener noreferrer" class="linkedin-icon"></a>
+
+                <a href="https://github.com/Gecko84300" target="_blank" rel="noopener noreferrer" class="github-icon"></a>
+            </div>
+        </nav>
+
+        <nav class="navbar">
+            <ul class="nav-links">
+                <li><a href="#about">À propos</a></li>
+                <li><a href="#experiences">Expériences</a></li> 
+                <li><a href="#formations">Formations</a></li>
+                <li><a href="#skills">Compétences</a></li>
+                <li><a href="#projects">Projets</a></li>
+                <li><a href="#contact">Me contacter</a></li>
+            </ul>
+        </nav>
+
+        <div class="icon-menu">
+            <a href="https://www.linkedin.com/in/jules-bernard-47b5b8240/?lipi=urn%3Ali%3Apage%3Ad_flagship3_profile_view_base_contact_details%3B5PjCiCEsTT6tDMPFNLMVxA%3D%3D" target="_blank" rel="noopener noreferrer" class="linkedin-icon"></a>
+
+            <a href="https://github.com/Gecko84300" target="_blank" rel="noopener noreferrer" class="github-icon"></a>
+        </div>
+    </header>
+
+    <main class="container">
+        <section id="experiences">
+            <h2>Expériences</h2>
+            
+            <div id="experiences-container" class="bento-grid">
+                <div class="bento-content">
+                    <img src="css/assets/img/experiences/logo/avril.png" class="bento-logo" alt="Logo sanders">
+                    <h2><span>Contrôleur de Gestion</span></h2>
+                    <p>AVRIL - Alternance - 2025 / 2027</p>
+                    <p>Reporting CODIR - Création d'outils - Clôture mensuelle</p>
+                    <button type="button" class="btn-project">En savoir plus</button>
+                    <template>
+                        <img src="css/assets/img/experiences/logo/avril.png" alt="Logo sanders" class="logo-modale">
+                        <h3>Contrôleur de Gestion</h3>
+                        <h4>Sanders (Groupe Avril)</h4>
+                        <p class="metadata-modale">AVRIL - Alternance - 2025 / 2027</p>
+                        <hr>
+                        <h5>Missions réalisées</h5>
+                        <ul>
+                            <li><a href="/projets/pnl-sanders.html" class="lien-projet-interne">Création d'un P&L Sanders sur Power BI ↗</a></li>
+                            <li>Production des reportings à destination du CODIR</li>
+                            <li>Participation active aux processus de clôture mensuelle</li>
+                        </ul>
+                        <h5>Outils &amp; Compétences mobilisés</h5>
+                        <ul class="liste-outils-modale">
+                            <li>Power BI (DAX)</li>
+                            <li>Excel (VBA / Power Query)</li>
+                            <li>Python</li>
+                        </ul>
+                    </template>
+                </div>
+                <div class="bento-content">
+                    <img src="css/assets/img/experiences/logo/agromousquetaires.png" class="bento-logo" alt="Logo cornille">
+                    <h2><span>Contrôleur de Gestion</span></h2>
+                    <p>SAS Cornille - stage - 5 mois - 2025</p>
+                    <p>Clôture mensuelle - Création P&L par ligne de production - Reporting</p>
+                    <button type="button" class="btn-project">En savoir plus</button>
+                    <template>
+                        <img src="css/assets/img/experiences/logo/agromousquetaires.png" alt="Logo cornille" class="logo-modale">
+                        <h3>Contrôleur de Gestion</h3>
+                        <h4>Agromousquetaires (SAS Cornille)</h4>
+                        <p class="metadata-modale">SAS Cornille - stage - 5 mois - 2025</p>
+                        <hr>
+                        <h5>Missions réalisées</h5>
+                        <ul>
+                            <li><a href="/projets/pnl-production.html" class="lien-projet-interne">Création d'un P&L analytique par ligne de production ↗</a></li>
+                            <li>Suivi des clôtures mensuelles d'usine</li>
+                            <li>Analyse des écarts de rendement et reporting</li>
+                        </ul>
+                        <h5>Outils &amp; Compétences mobilisés</h5>
+                        <ul class="liste-outils-modale">
+                            <li>Excel</li>
+                            <li>ERP</li>
+                            <li>Contrôle budgétaire</li>
+                        </ul>
+                    </template>
+                </div>
+                <div class="bento-content">
+                    <img src="css/assets/img/experiences/logo/pasquier.png" class="bento-logo" alt="Logo pasquier">
+                    <h2><span>Chef de secteur</span></h2>
+                    <p>Brioche Pasquier - stage - 5 mois - 2024</p>
+                    <p>Négociation Mises en avant - Lancement innovations - Stratégie merchandising</p>
+                    <button type="button" class="btn-project">En savoir plus</button>
+                    <template>
+                        <img src="css/assets/img/experiences/logo/pasquier.png" alt="Logo pasquier" class="logo-modale">
+                        <h3>Chef de secteur</h3>
+                        <h4>Brioche Pasquier</h4>
+                        <p class="metadata-modale">Brioche Pasquier - stage - 5 mois - 2024</p>
+                        <hr>
+                        <h5>Missions réalisées</h5>
+                        <ul>
+                            <li>Négociation et suivi des mises en avant en grande distribution</li>
+                            <li>Déploiement opérationnel et lancement d'innovations produits</li>
+                            <li>Analyse des parts de linéaire et stratégie merchandising</li>
+                        </ul>
+                        <h5>Outils &amp; Compétences mobilisés</h5>
+                        <ul class="liste-outils-modale">
+                            <li>Négociation commerciale</li>
+                            <li>Logiciels Merchandising</li>
+                            <li>Analyse de secteur</li>
+                        </ul>
+                    </template>
+                </div>
+                <div class="bento-content">
+                    <img src="css/assets/img/experiences/logo/regateiut.png" class="bento-logo" alt="Logo regate">
+                    <h2><span>Graphiste</span></h2>
+                    <p>Régate des IUT - Projet étudiant - 1 an - 2024</p>
+                    <p>Création de visuels et affiches via la suite Adobe</p>
+                    <button type="button" class="btn-project">En savoir plus</button>
+                    <template>
+                        <img src="css/assets/img/experiences/logo/regateiut.png" alt="Logo regate" class="logo-modale">
+                        <h3>Graphiste</h3>
+                        <h4>Régate des IUT</h4>
+                        <p class="metadata-modale">Régate des IUT - Projet étudiant - 1 an - 2024</p>
+                        <hr>
+                        <h5>Missions réalisées</h5>
+                        <ul>
+                            <li><a href="/projets/design-regate.html" class="lien-projet-interne">Conception de l'identité visuelle de l'événement ↗</a></li>
+                            <li>Création d'affiches publicitaires, flyers et bannières</li>
+                            <li>Coordination de la communication sur les réseaux sociaux</li>
+                        </ul>
+                        <h5>Outils &amp; Compétences mobilisés</h5>
+                        <ul class="liste-outils-modale">
+                            <li>Adobe Photoshop</li>
+                            <li>Adobe Illustrator</li>
+                            <li>InDesign</li>
+                        </ul>
+                    </template>
+                </div>
+                <div class="bento-content">
+                    <img src="css/assets/img/experiences/logo/eureden.png" class="bento-logo" alt="Logo eureden">
+                    <h2><span>Agent de collecte</span></h2>
+                    <p>Eureden - CDD - 2 mois - 2023</p>
+                    <p>Réception grains - Chargement des camions grâce à un chariot télescopique - CACES 9</p>
+                    <button type="button" class="btn-project">En savoir plus</button>
+                    <template>
+                        <img src="css/assets/img/experiences/logo/eureden.png" alt="Logo eureden" class="logo-modale">
+                        <h3>Agent de collecte</h3>
+                        <h4>Eureden</h4>
+                        <p class="metadata-modale">Eureden - CDD - 2 mois - 2023</p>
+                        <hr>
+                        <h5>Missions réalisées</h5>
+                        <ul>
+                            <li>Accueil des agriculteurs et réception des livraisons de grains</li>
+                            <li>Contrôle de la qualité et stockage des matières premières</li>
+                            <li>Chargement sécurisé des camions via engin télescopique (CACES 9)</li>
+                        </ul>
+                        <h5>Outils &amp; Compétences mobilisés</h5>
+                        <ul class="liste-outils-modale">
+                            <li>Chariot télescopique (CACES 9)</li>
+                            <li>Gestion de flux physiques</li>
+                        </ul>
+                    </template>
+                </div>
+                <div class="bento-content">
+                    <img src="css/assets/img/experiences/logo/leroymerlin.png" class="bento-logo" alt="Logo leroymerlin">
+                    <h2><span>Conseiller de vente</span></h2>
+                    <p>Leroy Merlin - Stage - 1 mois - 2023</p>
+                    <p>Conseil Client - Optimisation des linéaires- Gestion de stock</p>
+                    <button type="button" class="btn-project">En savoir plus</button>
+                    <template>
+                        <img src="css/assets/img/experiences/logo/leroymerlin.png" alt="Logo leroymerlin" class="logo-modale">
+                        <h3>Conseiller de vente</h3>
+                        <h4>Leroy Merlin</h4>
+                        <p class="metadata-modale">Leroy Merlin - Stage - 1 mois - 2023</p>
+                        <hr>
+                        <h5>Missions réalisées</h5>
+                        <ul>
+                            <li>Accompagnement et conseil technique auprès de la clientèle</li>
+                            <li>Approvisionnement et optimisation de l'attractivité des linéaires</li>
+                            <li>Suivi des indicateurs de vente et gestion informatique des stocks</li>
+                        </ul>
+                        <h5>Outils &amp; Compétences mobilisés</h5>
+                        <ul class="liste-outils-modale">
+                            <li>Relation client</li>
+                            <li>Merchandising de détail</li>
+                            <li>Gestion des stocks</li>
+                        </ul>
+                    </template>
+                </div>
+                <div class="bento-content">
+                    <img src="css/assets/img/experiences/logo/cocotines.png" class="bento-logo" alt="Logo cocotines">
+                    <h2><span>Adjoint magasinier</span></h2>
+                    <p>Cocotines - CDD - 2 semaines - 2022</p>
+                    <p>Gestion Stock - Utilisation du logiciel GMAO Carl Source</p>
+                    <button type="button" class="btn-project">En savoir plus</button>
+                    <template>
+                        <img src="css/assets/img/experiences/logo/cocotines.png" alt="Logo cocotines" class="logo-modale">
+                        <h3>Adjoint magasinier</h3>
+                        <h4>Cocotines (Groupe d'aucy)</h4>
+                        <p class="metadata-modale">Cocotines - CDD - 2 semaines - 2022</p>
+                        <hr>
+                        <h5>Missions réalisées</h5>
+                        <ul>
+                            <li>Réception, référencement et rangement des pièces techniques d'usine</li>
+                            <li>Suivi rigoureux des flux de maintenance via outil informatique</li>
+                        </ul>
+                        <h5>Outils &amp; Compétences mobilisés</h5>
+                        <ul class="liste-outils-modale">
+                            <li>GMAO Carl Source</li>
+                            <li>Gestion des pièces détachées</li>
+                        </ul>
+                    </template>
+                </div>
+                <div class="bento-content">
+                    <img src="css/assets/img/experiences/logo/mcdonalds.png" class="bento-logo" alt="Logo mcdonalds">
+                    <h2><span>Employé Polyvalent</span></h2>
+                    <p>Mcdonalds - CDD - 2 mois - 2021</p>
+                    <p>Travail en équipe - Gestion du rush - Polyvalence cuisine et comptoir</p>
+                    <button type="button" class="btn-project">En savoir plus</button>
+                    <template>
+                        <img src="css/assets/img/experiences/logo/mcdonalds.png" alt="Logo mcdonalds" class="logo-modale">
+                        <h3>Employé Polyvalent</h3>
+                        <h4>McDonald's</h4>
+                        <p class="metadata-modale">Mcdonalds - CDD - 2 mois - 2021</p>
+                        <hr>
+                        <h5>Missions réalisées</h5>
+                        <ul>
+                            <li>Préparation des commandes en respectant les standards de cadence</li>
+                            <li>Gestion des pics d'activité et développement du travail d'équipe sous pression</li>
+                        </ul>
+                        <h5>Outils &amp; Compétences mobilisés</h5>
+                        <ul class="liste-outils-modale">
+                            <li>Gestion du stress</li>
+                            <li>Travail en équipe</li>
+                            <li>Respect des normes HACCP</li>
+                        </ul>
+                    </template>
+                </div>
+            </div>
+            
+            <dialog id="modale-experience">
+                <button id="btn-fermer">✖</button>
+                <div id="detail-project">
+                    </div>
+            </dialog>
+        </section>
+        <section id="formations">
+            <h2>Formations</h2>
+            <div id="formations-timeline" class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <img src="css/assets/img/formations/igr.svg" class="timeline-logo" alt="IGR-IAE de Rennes">
+                    <div class="timeline-date">2025 - 2026</div>
+                    <div class="timeline-content">
+                        <h3>Master 1 CGAO SICG</h3>
+                        <h4>IGR-IAE de Rennes</h4>
+                        <p>Systèmes d'information et contrôle de gestion.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <img src="css/assets/img/formations/igr.svg" class="timeline-logo" alt="Université">
+                    <div class="timeline-date">2024 - 2025</div>
+                    <div class="timeline-content">
+                        <h3>Licence de Gestion</h3>
+                        <h4>Université</h4>
+                        <p>Fondamentaux du management, finance et analyse de données.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-dot"></div>
+                    <img src="css/assets/img/formations/iut_saint_brieuc.png" class="timeline-logo" alt="IUT">
+                    <div class="timeline-date">2022 - 2024</div>
+                    <div class="timeline-content">
+                        <h3>DUT Techniques de Commercialisation</h3>
+                        <h4>IUT</h4>
+                        <p>Stratégie commerciale, marketing et gestion de projet.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="skills">
+            <h2>Compétences</h2>
+            <!-- Penser à définir quelles sont les compétences à inclure -->
+            <div class="skills-container">
+                
+                <div class="skill">
+                <a href="https://www.microsoft.com/fr-fr/power-platform/products/power-bi" target="_blank">
+                    <img src="css/assets/img/skills/powerbi.webp" alt="Logo Power BI" class="skill-logo">
+                </a>
+                    <div class="skill-name">Power BI:<span class="skill-percent">90%</span></div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 90%;"></div>
+                    </div>
+                </div>
+                
+                <div class="skill">
+                    <a href="https://www.microsoft.com/fr-fr/microsoft-365/excel" target="_blank">    
+                        <img src="css/assets/img/skills/excel.webp" alt="Logo Excel" class="skill-logo">
+                    </a>
+                    <div class="skill-name">Excel <span class="skill-percent">80%</span></div>
+                    <div class="progress-bar">
+                    <div class="progress-fill" style="width: 80%;"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <img src="css/assets/img/skills/python.png" alt="Logo Python" class="skill-logo">
+                    <div class="skill-name">Python <span class="skill-percent">15%</span></div>
+                    <div class="progress-bar">
+                    <div class="progress-fill" style="width: 15%;"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <img src="css/assets/img/skills/anaplan.webp" alt="Logo Anaplan" class="skill-logo">
+                    <div class="skill-name">Anaplan <span class="skill-percent">20%</span></div>
+                    <div class="progress-bar">
+                    <div class="progress-fill" style="width: 20%;"></div>
+                    </div>
+                </div>
+
+                <div class="skill">
+                    <img src="css/assets/img/skills/mysql.svg" alt="Logo MySQL" class="skill-logo">
+                    <div class="skill-name">MySQL <span class="skill-percent">30%</span></div>
+                    <div class="progress-bar">
+                    <div class="progress-fill" style="width: 30%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="skills-container" class="skills-list">
+                <!-- Les compétences seront injectées ici par JavaScript -->
+            </div>
+        </section>
+        <section id="projects" class="project-section">
+            <h2>Projets</h2>
+            <div class="px">
+                <div class="px-top">
+                    <p class="px-stats" aria-live="polite"><span><strong id="px-count">2</strong> projet(s)</span><span><strong id="px-hours">120 h</strong> gagnées</span></p>
+                    <input type="search" id="px-search" placeholder="Rechercher un outil, un sujet…" aria-label="Rechercher un projet">
+                </div>
+                <div class="px-filters">
+                    <button type="button" class="px-chip" data-filter="all" aria-pressed="true">Tous <span></span></button>
+                    <button type="button" class="px-chip" data-filter="cdg" aria-pressed="false">Contrôle de gestion <span></span></button>
+                    <button type="button" class="px-chip" data-filter="bi" aria-pressed="false">Business Intelligence <span></span></button>
+                    <button type="button" class="px-chip" data-filter="compta" aria-pressed="false">Comptabilité <span></span></button>
+                    <button type="button" class="px-chip" data-filter="it" aria-pressed="false">Développement <span></span></button>
+                    <button type="button" class="px-chip" data-filter="design" aria-pressed="false">Design <span></span></button>
+                </div>
+                <div class="px-grid">
+                <article class="px-card" data-category="bi powerbi powerquery" data-gain="120">
+                    <div class="px-visual"><img src="css/assets/img/project/p&l_snea.png" alt="Création d'un P&L sur Power BI"><span class="px-gain">120 h gagnées</span></div>
+                    <div class="px-body">
+                        <span class="px-cat">Business Intelligence</span>
+                        <h3>Création d'un P&L sur Power BI</h3>
+                        <p>Tableau de bord budgétaire pour 20 responsables de service.</p>
+                        <ul class="px-tags"><li>Power BI</li><li>Power Query</li></ul>
+                        <button type="button" class="px-open">Découvrir le projet →</button>
+                    </div>
+                    <template>
+                                    <h2>Création d'un P&L sur Power BI</h2>
+                                    <h4>Problème</h4>
+                                    <p>Les responsables n'avaient pas d'outils pour visualiser rapidement leur budget</p>
+                                    <h4>Solution</h4>
+                                    <p>Développement d'un PowerBI automatisé afin que chaque responsable ait accès à ses données.</p>
+                                    <h4>Outils &amp; Compétences mobilisés</h4>
+                                    <ul>
+                                        <li>Power Bi</li>
+                                        <li>Power Query</li>
+                                    </ul>
+                                    <a class="px-link" href="https://app.powerbi.com/reportEmbed?reportId=9793088f-2880-4020-8729-eb18445bccaa&amp;autoAuth=true&amp;ctid=27a58b63-8684-40f7-b737-c9a534e65745" target="_blank" rel="noopener noreferrer">Ouvrir le livrable ↗</a>
+                                </template>
+                </article>
+                <article class="px-card" data-category="design photoshop illustrator" data-gain="0">
+                    <div class="px-visual"><img src="css/assets/img/project/iut_regate.png" alt="Dashboard Ventes"></div>
+                    <div class="px-body">
+                        <span class="px-cat">Design</span>
+                        <h3>Création d'affiches pour une Régate</h3>
+                        <p>Affiches pour une course de voiliers réunissant plus de 20 IUT.</p>
+                        <ul class="px-tags"><li>Photoshop</li><li>Illustrator</li></ul>
+                        <button type="button" class="px-open">Découvrir le projet →</button>
+                    </div>
+                    <template>
+                                    <h2>Dashboard Ventes</h2>
+                                    <h4>Problème</h4>
+                                    <p>Trouver de l'inspiration après 20 ans d'existence du projet</p>
+                                    <h4>Solution</h4>
+                                    <p>Apprentissage du logiciel Illustrator afin de créer deux affiches originales jamais proposées.</p>
+                                    <h4>Outils &amp; Compétences mobilisés</h4>
+                                    <ul>
+                                        <li>Photoshop</li>
+                                        <li>Illustrator</li>
+                                    </ul>
+                                    <a class="px-link" href="css/assets/img/project/iut_regate.png" target="_blank" rel="noopener noreferrer">Ouvrir le livrable ↗</a>
+                                </template>
+                </article>
+                </div>
+                <p id="px-empty" hidden>Aucun projet ne correspond à cette recherche.</p>
+            </div>
+            <dialog id="px-modal">
+                <button type="button" id="px-close" aria-label="Fermer">✖</button>
+                <div id="px-detail"></div>
+            </dialog>
+            <script>
+            (() => {
+                const $ = s => document.querySelector(s);
+                const cards = [...document.querySelectorAll('.px-card')];
+                const chips = [...document.querySelectorAll('.px-chip')];
+                const norm = t => t.normalize('NFD').replace(/\p{Diacritic}/gu, '').toLowerCase();
+                const has = (c, f) => f === 'all' || c.dataset.category.split(' ').includes(f);
+                let filter = 'all';
+
+                function refresh() {
+                    const q = norm($('#px-search').value.trim());
+                    let count = 0, hours = 0;
+                    cards.forEach(c => {
+                        const text = norm(c.textContent + c.querySelector('template').content.textContent);
+                        c.hidden = !(has(c, filter) && text.includes(q));
+                        if (!c.hidden) { count++; hours += Number(c.dataset.gain); }
+                    });
+                    $('#px-count').textContent = count;
+                    $('#px-hours').textContent = hours + ' h';
+                    $('#px-empty').hidden = count > 0;
+                }
+
+                chips.forEach(chip => {
+                    const n = cards.filter(c => has(c, chip.dataset.filter)).length;
+                    chip.querySelector('span').textContent = n;
+                    chip.hidden = n === 0;
+                    chip.addEventListener('click', () => {
+                        filter = chip.dataset.filter;
+                        chips.forEach(x => x.setAttribute('aria-pressed', x === chip));
+                        refresh();
+                    });
+                });
+                $('#px-search').addEventListener('input', refresh);
+                cards.forEach(c => c.querySelector('.px-open').addEventListener('click', () => {
+                    $('#px-detail').replaceChildren(c.querySelector('template').content.cloneNode(true));
+                    $('#px-modal').showModal();
+                }));
+                $('#px-close').addEventListener('click', () => $('#px-modal').close());
+                $('#px-modal').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+                refresh();
+            })();
+            </script>
+        </section>
+
+        <!-- <section id="hobbies">
+            <h2>Centres d'intérêt</h2>
+            <div id="hobbies-container" class="grid-container">
+            </div>
+        </section> -->
+
+        <section id="contact">
+            <h2>Contactez-moi</h2>
+            <form id="contact-form">
+                <input type="text" id="name" name="name" placeholder="Votre nom" required>
+                <input type="email" id="email" name="email" placeholder="Votre email" required>
+                <input type="text" id="subject" name="subject" placeholder="Sujet" required>
+                <textarea id="content" name="content" placeholder="Votre message" rows="6" required></textarea>
+                <button type="submit">Envoyer</button>
+            </form>
+            <div id="form-status"></div>
+        </section>
+    </main>
+
+    <footer>
+        <nav>
+            <div id="links-container" class="social-links">
+                <!-- Les liens (GitHub, LinkedIn, etc.) seront injectés ici -->
+            </div>
+        </nav>
+        <p>&copy; 2026 Jules BERNARD. Tous droits réservés.</p>
+    </footer>
+    <script>
+        // Ouverture et fermeture des modales (contenu lu dans le <template> de chaque carte)
+        function brancherModale(selecteurBouton, idModale, idContenu, idFermer) {
+            const modale = document.getElementById(idModale);
+            document.querySelectorAll(selecteurBouton).forEach(bouton => {
+                bouton.addEventListener('click', () => {
+                    const modele = bouton.parentElement.querySelector('template');
+                    document.getElementById(idContenu).replaceChildren(modele.content.cloneNode(true));
+                    modale.showModal();
+                });
+            });
+            document.getElementById(idFermer).addEventListener('click', () => modale.close());
+        }
+        brancherModale('.btn-project', 'modale-experience', 'detail-project', 'btn-fermer');
+    </script>
+    <script type="module" src="./script.js"></script>
+</body>
+</html>

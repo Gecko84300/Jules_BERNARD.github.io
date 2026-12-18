@@ -1,0 +1,44 @@
+/* --- Explorateur de projets --- */
+.px { background: var(--primary-base); border-radius: var(--phone-rad); padding: var(--space-lg); color: var(--white); }
+.px [hidden] { display: none !important; }
+.px-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--space-md); }
+.px-stats { display: flex; gap: var(--space-lg); margin: 0; }
+.px-stats strong { font-size: var(--fs-md); color: var(--accent-base); }
+#px-search { flex: 0 1 340px; width: 100%; padding: 12px var(--space-base); border: 2px solid transparent; border-radius: var(--btn-rad); font: inherit; background: var(--white); color: var(--black); }
+#px-search:focus { border-color: var(--accent-base); outline: none; }
+.px-filters { display: flex; flex-wrap: wrap; gap: var(--space-sm); margin: var(--space-lg) 0; }
+.px-chip { padding: var(--space-sm) var(--space-md); border: 1px solid var(--accent-base); border-radius: 999px; background: transparent; color: var(--white); font: inherit; font-weight: 600; cursor: pointer; }
+.px-chip span { opacity: .7; margin-left: var(--space-xs); }
+.px-chip:hover, .px-chip[aria-pressed="true"] { background: var(--accent-base); color: var(--primary-base); }
+
+.px-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: var(--space-lg); }
+.px-card { display: flex; flex-direction: column; overflow: hidden; border-radius: 21px; background: var(--white); color: var(--primary-base); transition: transform .2s ease, box-shadow .2s ease; }
+.px-card:hover { transform: translateY(-4px); box-shadow: 0 0 0 3px var(--accent-base); }
+.px-visual { position: relative; aspect-ratio: 16 / 9; background: var(--off-white); }
+.px-visual img { width: 100%; height: 100%; object-fit: cover; }
+.px-gain { position: absolute; right: var(--space-sm); bottom: var(--space-sm); padding: var(--space-xs) var(--space-md); border-radius: 999px; background: var(--accent-base); color: var(--primary-base); font-weight: 700; }
+.px-body { display: flex; flex-direction: column; flex: 1; gap: var(--space-sm); padding: var(--space-base); }
+.px-body h3, .px-body p { margin: 0; }
+.px-cat { font-size: var(--fs-xs); font-weight: 700; text-transform: uppercase; color: var(--primary-subdued); }
+.px-tags { display: flex; flex-wrap: wrap; gap: var(--space-xs); padding: 0; margin: 0; list-style: none; }
+.px-tags li { padding: var(--space-xs) var(--space-sm); border-radius: var(--space-sm); background: var(--accent-light); font-size: var(--fs-xs); font-weight: 600; }
+.px-open, .px-link { margin-top: auto; padding: 12px var(--space-md); border: 0; border-radius: var(--btn-rad); background: var(--primary-base); color: var(--white); font: inherit; font-weight: 700; text-align: center; text-decoration: none; cursor: pointer; }
+.px-open:hover, .px-link:hover { background: var(--accent-hover); }
+
+/* --- Fiche projet --- */
+#px-modal { width: min(92vw, 640px); max-height: 85vh; padding: var(--space-xl); border: var(--space-sm) solid var(--accent-base); border-radius: var(--phone-rad); color: var(--primary-base); }
+#px-modal::backdrop { background: rgb(0 0 0 / .6); backdrop-filter: blur(4px); }
+#px-close { position: absolute; top: var(--space-md); right: var(--space-md); border: 0; background: none; font-size: var(--fs-base); cursor: pointer; }
+#px-detail h2 { margin-right: var(--space-xl); }
+#px-detail h4 { margin: var(--space-lg) 0 var(--space-sm); color: var(--accent-hover); }
+#px-detail .px-link { display: inline-block; margin-top: var(--space-md); }
+
+/* --- Alignement des éléments entre les cartes --- */
+.px .px-card { display: grid; grid-row: span 6; grid-template-rows: subgrid; row-gap: 0; }
+.px .px-body { display: grid; grid-row: span 5; grid-template-rows: subgrid; row-gap: var(--space-sm); text-align: left; }
+.px .px-visual { overflow: hidden; }
+.px .px-visual img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; object-fit: contain; object-position: center; }
+.px .px-body > * { margin: 0; text-align: left; }
+.px .px-body h3 { font-size: 1.6rem; line-height: 1.25; }
+.px .px-tags { align-self: start; align-content: start; }
+.px .px-open { align-self: end; width: 100%; }
