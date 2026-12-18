@@ -1,0 +1,92 @@
+/* =========================================================
+   RESPONSIVE : mobile (< 768px), tablette (768-1023px), desktop
+   Chargé en dernier : ces règles priorisent sur les précédentes.
+   ========================================================= */
+
+/* --- Variables utilisées dans le CSS mais absentes de root.css --- */
+:root {
+  --primary-color: var(--primary-base);
+  --light-text-color: var(--white);
+  --accent-color: var(--accent-hover);
+  --border-color: var(--primary-subdued);
+  --text-muted: var(--primary-subdued);
+  --text-main: var(--primary-base);
+  --text-light: var(--primary-base);
+}
+
+/* --- Socle : toutes tailles --- */
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--space-navbar) + var(--space-md)); -webkit-text-size-adjust: 100%; }
+body { margin: 0; overflow-x: clip; }
+main > section > h2 { margin: var(--space-xxl) 0 var(--space-lg); }
+.container { width: min(100% - 40px, 1600px); margin: 20px auto; }
+.about { align-items: stretch; justify-content: flex-start; padding-top: 0; }
+.about-lead { font-size: clamp(1.1rem, 1rem + 1vw, 1.5rem); }
+.nav-menu a { position: relative; display: block; padding: var(--space-sm) 0; margin: 0 var(--space-sm); }
+.nav-menu { width: min(280px, 80vw); height: 100dvh; overflow-y: auto; }
+.nav-menu ul { padding-top: var(--space-navbar); }
+.burger-label { display: flex; align-items: center; justify-content: center; min-width: 48px; min-height: 48px; }
+.burger-checkbox:checked ~ .nav-menu { box-shadow: -8px 0 24px rgb(0 0 0 / .35); }
+#contact-form input, #contact-form textarea { font-size: 1rem; }
+
+/* Barres de compétences : jauge orange sur piste grise, lisible sur le fond bleu */
+.progress-bar { background-color: var(--primary-subdued); }
+.progress-fill { background-color: var(--accent-base); }
+
+/* Frise des formations : les points sont rattachés à chaque carte */
+.timeline { --tl-pad: 1.5rem; padding-left: var(--tl-pad); }
+.timeline-item { position: relative; }
+.timeline-dot { left: calc(-1 * var(--tl-pad) - 6px); top: var(--space-lg); background: var(--accent-base); border: 2px solid var(--primary-base); }
+.timeline-item:hover .timeline-dot { box-shadow: 0 0 10px var(--accent-base); }
+
+/* Titres de cartes fluides (évite les débordements entre 1024 et 1440px) */
+.bento-grid > * h2 { font-size: clamp(1.4rem, 1rem + 1.2vw, 3rem); }
+.bento-grid p { font-size: clamp(.95rem, .85rem + .4vw, 1.5rem); }
+
+/* --- Mobile --- */
+@media (max-width: 767px) {
+  main > section > h2 { margin: var(--space-xl) 0 var(--space-md); font-size: var(--fs-md); }
+  .bento-grid { gap: var(--space-md); }
+  .bento-grid > * { padding: var(--space-lg); }
+  .bento-grid > * h2 { margin: 0; }
+  .bento-logo { max-height: 90px; width: auto; }
+  #modale-experience { padding: var(--space-md); border-width: var(--space-xs); border-radius: var(--space-xl); max-width: 100%; max-height: 100dvh; }
+  .timeline-item { padding: var(--space-md); border-width: var(--space-xs); margin-bottom: var(--space-xl); }
+  .skills-container { padding: var(--space-md); }
+  .skill { flex: 0 0 calc(50% - 24px); margin: 12px; }
+  .skill-logo { width: 64px; height: 64px; }
+  .px { padding: var(--space-md); border-radius: 21px; }
+  .px-top { flex-direction: column; align-items: stretch; }
+  .px-stats strong { font-size: var(--fs-base); }
+  #px-search { flex: 1 1 auto; }
+  .px .px-body h3 { font-size: 1.3rem; }
+  #px-modal { width: calc(100vw - 16px); padding: var(--space-md) var(--space-base); border-width: var(--space-xs); border-radius: var(--space-xl); }
+  #px-detail h2 { margin: 0 var(--space-xl) var(--space-sm) 0; font-size: var(--fs-base); }
+  #px-detail .px-track img { max-height: max(200px, calc(100dvh - 260px)); }
+  footer { padding: var(--space-xl) var(--space-md); margin-top: var(--space-xl); }
+}
+
+/* --- Tablette --- */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .nav-links li { padding: 0; }
+  .nav-links a { display: block; padding: 10px 12px; }
+  #px-detail h2 { margin: 0 var(--space-xl) var(--space-sm) 0; font-size: var(--fs-md); }
+  .timeline { --tl-pad: 2rem; }
+}
+
+/* --- Desktop : zones de clic de la navigation --- */
+@media (min-width: 1024px) {
+  .nav-links li { padding: 0; }
+  .nav-links a { display: block; padding: 10px 24px; }
+  .timeline { --tl-pad: 2rem; }
+}
+
+/* --- Écrans tactiles : pas de décalage au survol --- */
+@media (hover: none) {
+  .bento-grid > *:hover, .px-card:hover, .about-card:hover, .timeline-item:hover { transform: none; }
+}
+
+/* --- Animations réduites à la demande du système --- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}
