@@ -42,3 +42,53 @@
 .px .px-body h3 { font-size: 1.6rem; line-height: 1.25; }
 .px .px-tags { align-self: start; align-content: start; }
 .px .px-open { align-self: end; width: 100%; }
+
+/* --- Carrousel du livrable --- */
+#px-detail [hidden] { display: none !important; }
+.px-carousel { margin-top: var(--space-md); }
+.px-track { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; border-radius: var(--space-md); background: var(--off-white); border: 1px solid var(--primary-subdued); }
+.px-track figure { flex: 0 0 100%; margin: 0; scroll-snap-align: center; }
+.px-track img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: contain; }
+.px-track figcaption { padding: var(--space-sm) var(--space-md); background: var(--primary-base); color: var(--white); font-size: var(--fs-reg); text-align: center; }
+.px-carousel-bar { display: flex; justify-content: center; align-items: center; gap: var(--space-md); margin-top: var(--space-sm); font-weight: 700; }
+.px-nav { width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--accent-base); color: var(--primary-base); font-size: var(--fs-base); cursor: pointer; }
+.px-nav:hover { background: var(--accent-hover); }
+
+/* --- Carrousel agrandi --- */
+#px-modal:has(.px-carousel:not([hidden])) {
+    width: min(96vw, 1400px);
+    max-height: 94vh;
+    padding: var(--space-lg);
+}
+.px-track img {
+    aspect-ratio: 16 / 9;
+    max-height: 68vh;
+    object-fit: contain;
+    background: var(--white);
+}
+.px-track figcaption { font-size: var(--fs-reg); }
+.px-nav { width: 52px; height: 52px; }
+
+/* --- Mode livrable : le carrousel passe au premier plan --- */
+#px-detail.px-focus > :not(.px-carousel):not(h2) { display: none; }
+#px-detail.px-focus h2 { margin: 0 var(--space-xl) var(--space-sm) 0; font-size: var(--fs-base); }
+#px-detail.px-focus .px-carousel { margin-top: 0; }
+
+.px-back { margin-bottom: var(--space-sm); padding: var(--space-sm) var(--space-md); border: 1px solid var(--primary-base); border-radius: var(--btn-rad); background: transparent; color: var(--primary-base); font: inherit; font-weight: 700; cursor: pointer; }
+.px-back:hover { background: var(--primary-base); color: var(--white); }
+
+/* Image pleine largeur (neutralise les règles globales sur img) */
+#px-detail .px-track figure { flex: 0 0 100%; width: 100%; }
+#px-detail .px-track img { display: block; width: 100%; max-width: none; height: auto; max-height: 72vh; margin: 0; object-fit: contain; }
+/* --- Carrousel sans scroll : l'image s'adapte à la hauteur de l'écran --- */
+#px-detail .px-track img { max-height: calc(100vh - 300px); }
+
+.px-track { scrollbar-width: none; }
+.px-track::-webkit-scrollbar { display: none; }
+
+#px-modal:has(.px-carousel:not([hidden])) { padding: var(--space-md) var(--space-lg); overflow: hidden; }
+#px-detail.px-focus h2 { margin-bottom: var(--space-xs); }
+.px-back { margin-bottom: var(--space-xs); }
+.px-track figcaption { padding: var(--space-xs) var(--space-md); }
+.px-carousel-bar { margin-top: var(--space-xs); }
+.px-nav { width: 44px; height: 44px; }

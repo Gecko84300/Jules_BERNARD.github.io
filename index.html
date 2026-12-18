@@ -372,7 +372,7 @@
                 </div>
                 <div class="px-grid">
                 <article class="px-card" data-category="bi powerbi powerquery" data-gain="120">
-                    <div class="px-visual"><img src="css/assets/img/project/p&l_snea.png" alt="Création d'un P&L sur Power BI"><span class="px-gain">120 h gagnées</span></div>
+                    <div class="px-visual"><img src="css/assets/img/project/p&l_power_bi/p&l_snea.png" alt="Création d'un P&L sur Power BI"><span class="px-gain">120 h gagnées</span></div>
                     <div class="px-body">
                         <span class="px-cat">Business Intelligence</span>
                         <h3>Création d'un P&L sur Power BI</h3>
@@ -381,21 +381,49 @@
                         <button type="button" class="px-open">Découvrir le projet →</button>
                     </div>
                     <template>
-                                    <h2>Création d'un P&L sur Power BI</h2>
-                                    <h4>Problème</h4>
-                                    <p>Les responsables n'avaient pas d'outils pour visualiser rapidement leur budget</p>
-                                    <h4>Solution</h4>
-                                    <p>Développement d'un PowerBI automatisé afin que chaque responsable ait accès à ses données.</p>
-                                    <h4>Outils &amp; Compétences mobilisés</h4>
-                                    <ul>
-                                        <li>Power Bi</li>
-                                        <li>Power Query</li>
-                                    </ul>
-                                    <!-- <a class="px-link" href="" target="_blank" rel="noopener noreferrer">Ouvrir le livrable ↗</a> -->
-                                </template>
+                        <h2>Création d'un P&L sur Power BI</h2>
+                        <h4>Problème</h4>
+                        <p>Les responsables n'avaient pas d'outils pour visualiser rapidement leur budget</p>
+                        <h4>Solution</h4>
+                        <p>Développement d'un PowerBI automatisé afin que chaque responsable ait accès à ses données.</p>
+                        <h4>Outils &amp; Compétences mobilisés</h4>
+                        <ul>
+                            <li>Power Bi</li>
+                            <li>Power Query</li>
+                        </ul>
+                        <!-- <a class="px-link" href="" target="_blank" rel="noopener noreferrer">Ouvrir le livrable ↗</a> -->
+                         <!-- TEST Carousel -->
+                         <button type="button" class="px-link px-livrable-btn">Voir le livrable ↗</button>
+                            <div class="px-carousel" hidden>
+                                <button type="button" class="px-back">← Retour à la fiche</button>
+                                <div class="px-track">
+                                    <figure>
+                                        <img src="css/assets/img/project/p&l_power_bi/P&L_societe_a.png" alt="P&L : vue synthèse">
+                                        <figcaption>Vue synthèse : réel vs budget</figcaption>
+                                    </figure>
+                                    <figure>
+                                        <img src="css/assets/img/project/p&l_power_bi/P&L_mensuel_societe_a.png" alt="P&L : détail par mois">
+                                        <figcaption>Détail par mois</figcaption>
+                                    </figure>
+                                    <figure>
+                                        <img src="css/assets/img/project/p&l_power_bi/P&L_inverse.png" alt="P&L : analyse par Centre de coût">
+                                        <figcaption>Analyse des écarts</figcaption>
+                                    </figure>
+                                    <figure>
+                                        <img src="css/assets/img/project/p&l_power_bi/Export_P&L.png" alt="P&L : Export pour Excel et pour la préparation du Budget ou R2²">
+                                        <figcaption>Export pour Excel et pour la préparation du Budget ou R2</figcaption>
+                                    </figure>
+                                </div>
+                                <div class="px-carousel-bar">
+                                    <button type="button" class="px-nav" data-dir="-1" aria-label="Image précédente">←</button>
+                                    <span class="px-counter">1 / 3</span>
+                                    <button type="button" class="px-nav" data-dir="1" aria-label="Image suivante">→</button>
+                                </div>
+                            </div>
+                    </template>
                 </article>
                 <article class="px-card" data-category="design photoshop illustrator" data-gain="0">
-                    <div class="px-visual"><img src="css/assets/img/project/iut_regate.png" alt="Dashboard Ventes"></div>
+                    <div class="px-visual"><img src="css/assets/img/project/iut_regate.png" alt="Création d'affiches pour une Régate"></div>
                     <div class="px-body">
                         <span class="px-cat">Design</span>
                         <h3>Création d'affiches pour une Régate</h3>
@@ -404,7 +432,7 @@
                         <button type="button" class="px-open">Découvrir le projet →</button>
                     </div>
                     <template>
-                                    <h2>Dashboard Ventes</h2>
+                                    <h2>Création d'affiches pour une Régate</h2>
                                     <h4>Problème</h4>
                                     <p>Trouver de l'inspiration après 20 ans d'existence du projet</p>
                                     <h4>Solution</h4>
@@ -463,6 +491,37 @@
                 }));
                 $('#px-close').addEventListener('click', () => $('#px-modal').close());
                 $('#px-modal').addEventListener('click', e => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+
+                // Carrousel du livrable (délégation : le contenu de la fiche est recréé à chaque ouverture)
+                const detail = $('#px-detail');
+                detail.addEventListener('click', e => {
+                    const ouvrir = e.target.closest('.px-livrable-btn');
+                    if (ouvrir) {
+                        ouvrir.nextElementSibling.hidden = false;
+                        detail.classList.add('px-focus');
+                        return;
+                    }
+                    const retour = e.target.closest('.px-back');
+                    if (retour) {
+                        retour.closest('.px-carousel').hidden = true;
+                        detail.classList.remove('px-focus');
+                        return;
+                    }
+                    const nav = e.target.closest('.px-nav');
+                    if (nav) {
+                        const track = nav.closest('.px-carousel').querySelector('.px-track');
+                        track.scrollBy({ left: Number(nav.dataset.dir) * track.clientWidth });
+                    }
+                });
+                $('#px-modal').addEventListener('close', () => detail.classList.remove('px-focus'));
+                detail.addEventListener('scroll', e => {
+                    const track = e.target;
+                    if (!track.classList.contains('px-track')) return;
+                    const total = track.children.length;
+                    const n = Math.round(track.scrollLeft / track.clientWidth) + 1;
+                    track.parentElement.querySelector('.px-counter').textContent = `${n} / ${total}`;
+                }, true);
+
                 refresh();
             })();
             </script>
