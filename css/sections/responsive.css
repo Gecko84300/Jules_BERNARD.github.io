@@ -116,7 +116,5 @@ main > section > h2 { margin: var(--space-xxl) 0 var(--space-lg); }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
 
-#form-status { max-width: 700px; margin: var(--space-md) auto 0; text-align: center; font-weight: 600; }
-#form-status.ok { color: var(--badge-excel); }
-#form-status.erreur { color: #c0392b; }
-#contact-form button:disabled { opacity: .6; cursor: wait; }
+/* --- Carrousel d'affiches portrait (Régate) : l'affiche entière tient à l'écran --- */
+#px-detail .px-carousel--portrait .px-track img { aspect-ratio: auto; width: 100%; height: clamp(260px, calc(100dvh - 270px), 900px); max-height: none; object-fit: contain; background: var(--off-white); }
