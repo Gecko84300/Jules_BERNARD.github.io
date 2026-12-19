@@ -37,7 +37,7 @@ Découvrez mes réalisations et projets, notamment dans les domaines suivants :
 
 ## 🌐 Consulter mon portfolio
 
-👉 [Accéder à mon portfolio](https://gecko84300.github.io/Jules_BERNARD.github.io/)
+👉 [Accéder à mon portfolio](https://julesbernardcdg.github.io/Portfolio.github.io/)
 
 ## 📬 Contact
 
