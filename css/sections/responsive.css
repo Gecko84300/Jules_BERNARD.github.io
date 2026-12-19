@@ -23,9 +23,14 @@ main > section > h2 { margin: var(--space-xxl) 0 var(--space-lg); }
 .about-lead { font-size: clamp(1.1rem, 1rem + 1vw, 1.5rem); }
 .nav-menu a { position: relative; display: block; padding: var(--space-sm) 0; margin: 0 var(--space-sm); }
 .nav-menu { width: min(280px, 80vw); height: 100dvh; overflow-y: auto; }
-.nav-menu ul { padding-top: var(--space-navbar); }
-.burger-label { display: flex; align-items: center; justify-content: center; min-width: 48px; min-height: 48px; }
-.burger-checkbox:checked ~ .nav-menu { box-shadow: -8px 0 24px rgb(0 0 0 / .35); }
+.nav-menu ul { height: auto; padding-top: var(--space-navbar); }
+.nav-menu .icon-nav-menu { justify-content: flex-start; margin: 0 var(--space-sm); }
+
+/* Logo = bouton burger (mobile) */
+.logo-burger { position: absolute; left: var(--space-base); z-index: 2; display: block; line-height: 0; border-radius: 12px; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: box-shadow .2s ease, transform .15s ease; }
+.logo-burger .logo { position: static; display: block; }
+.logo-burger:active { transform: scale(.94); }
+.logo-burger:focus-visible, .burger-checkbox:checked + .logo-burger { outline: none; box-shadow: 0 0 0 3px var(--accent-base); }
 #contact-form input, #contact-form textarea { font-size: 1rem; }
 
 /* Barres de compétences : jauge orange sur piste grise, lisible sur le fond bleu */
@@ -42,8 +47,22 @@ main > section > h2 { margin: var(--space-xxl) 0 var(--space-lg); }
 .bento-grid > * h2 { font-size: clamp(1.4rem, 1rem + 1.2vw, 3rem); }
 .bento-grid p { font-size: clamp(.95rem, .85rem + .4vw, 1.5rem); }
 
+/* --- À propos : photo à droite du texte, au-dessus du texte sur mobile --- */
+.about-intro { display: grid; grid-template-columns: 1fr; grid-template-areas: "photo" "texte"; gap: var(--space-lg); align-items: center; }
+.about-text { grid-area: texte; }
+.about-text > :last-child { margin-bottom: 0; }
+.about-photo { grid-area: photo; justify-self: center; width: min(60%, 220px); margin: 0; }
+.about-photo img { display: block; width: 100%; max-width: none; height: auto; aspect-ratio: 3 / 4; padding: 0; object-fit: cover; object-position: center 20%; border: 4px solid var(--accent-base); border-radius: 21px; background: none; }
+@media (min-width: 768px) {
+  .about-intro { grid-template-columns: 1fr auto; grid-template-areas: "texte photo"; gap: var(--space-xl); }
+  .about-photo { width: clamp(200px, 24vw, 280px); }
+}
+
 /* --- Mobile --- */
 @media (max-width: 767px) {
+  /* Le menu s'ouvre depuis la gauche, du côté du logo */
+  .nav-menu { right: auto; left: -100%; transition: left .3s ease-in-out; }
+  .burger-checkbox:checked ~ .nav-menu { right: auto; left: 0; box-shadow: 8px 0 24px rgb(0 0 0 / .35); }
   main > section > h2 { margin: var(--space-xl) 0 var(--space-md); font-size: var(--fs-md); }
   .bento-grid { gap: var(--space-md); }
   .bento-grid > * { padding: var(--space-lg); }
@@ -63,6 +82,12 @@ main > section > h2 { margin: var(--space-xxl) 0 var(--space-lg); }
   #px-detail h2 { margin: 0 var(--space-xl) var(--space-sm) 0; font-size: var(--fs-base); }
   #px-detail .px-track img { max-height: max(200px, calc(100dvh - 260px)); }
   footer { padding: var(--space-xl) var(--space-md); margin-top: var(--space-xl); }
+}
+
+/* --- Dès 768px : navigation en pilule, plus de menu burger --- */
+@media (min-width: 768px) {
+  .nav-menu { display: none; }
+  .logo-burger { pointer-events: none; cursor: default; }
 }
 
 /* --- Tablette --- */
@@ -90,3 +115,8 @@ main > section > h2 { margin: var(--space-xxl) 0 var(--space-lg); }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+#form-status { max-width: 700px; margin: var(--space-md) auto 0; text-align: center; font-weight: 600; }
+#form-status.ok { color: var(--badge-excel); }
+#form-status.erreur { color: #c0392b; }
+#contact-form button:disabled { opacity: .6; cursor: wait; }

@@ -8,21 +8,22 @@
     <link rel="stylesheet" href="css/sections/responsive.css">
 </head>
 <body>
-    <header class="header">    <!-- Les class permettent de styliser le header et de le rendre responsive -->
-        <img src="css/assets/img/JB_icon.png" alt="Logo de Jules BERNARD" class="logo">
-
+    <header class="header">    
         <input type="checkbox" id="burger-toggle" class="burger-checkbox">
 
-        <label for="burger-toggle" class="burger-label">
+        <!-- Le logo sert de bouton burger sur mobile -->
+        <label for="burger-toggle" class="logo-burger" role="button" tabindex="0" aria-label="Ouvrir le menu" aria-controls="menu-mobile" aria-expanded="false">
+            <img src="css/assets/img/JB_icon.png" alt="Logo de Jules BERNARD" class="logo">
         </label>
 
-        <nav class="nav-menu">
+        <nav class="nav-menu" id="menu-mobile">
             <ul>
                 <li><a href="#about">À propos</a></li>
                 <li><a href="#experiences">Expériences</a></li> 
                 <li><a href="#formations">Formations</a></li>
                 <li><a href="#skills">Compétences</a></li>
                 <li><a href="#projects">Projets</a></li>
+                <li><a href="#passions">Passions</a></li>
                 <li><a href="#contact">Me contacter</a></li>
             </ul>
             <div class="icon-nav-menu">
@@ -39,6 +40,7 @@
                 <li><a href="#formations">Formations</a></li>
                 <li><a href="#skills">Compétences</a></li>
                 <li><a href="#projects">Projets</a></li>
+                <li><a href="#passions">Passions</a></li>
                 <li><a href="#contact">Me contacter</a></li>
             </ul>
         </nav>
@@ -56,6 +58,7 @@
             <h2>À propos</h2>
             <div class="about">
                 <div class="about-intro">
+                    <div class="about-text">
                     <p class="about-lead">
                         Étudiant en Master CGAO (parcours SICG) à l'IGR-IAE Rennes <br>
                         Alternant contrôleur de gestion chez Sanders <br>
@@ -66,34 +69,11 @@
                         Mon objectif est de gagner du temps pour les équipes et de rendre les chiffres plus lisibles pour décider.
                     </p>
                     <a href="#contact" class="about-cta">Échangeons ensemble →</a>
+                    </div>
+                    <!-- <figure class="about-photo">
+                        <img src="css/assets/img/profile_picture.jpg" alt="Portrait de Jules BERNARD" width="300" height="400">
+                    </figure> -->
                 </div>
-
-                <ul class="about-cards">
-                    <li class="about-card">
-                        <span class="about-icon" aria-hidden="true">⚽</span>
-                        <h3>Football</h3>
-                        <p>15 ans de pratique, actuellement à Chartres-de-Bretagne. <br>
-                            Un sport collectif qui m'a appris la rigueur, la régularité et l'esprit d'équipe.
-                        </p>
-                    </li>
-                    <li class="about-card">
-                        <span class="about-icon" aria-hidden="true">⚙️</span>
-                        <h3>Automatisation</h3>
-                        <p>Dès qu'une tâche se répète, je cherche comment l'automatiser. <br>
-                            C'est la source de la plupart de mes projets.
-                        </p>
-                    </li>
-                    <li class="about-card">
-                        <span class="about-icon" aria-hidden="true">♟️</span>
-                        <h3>Échecs et stratégie</h3>
-                        <p>Échecs, jeux de société et jeux vidéo de stratégie : anticiper, planifier et optimiser avec des ressources limitées.</p>
-                    </li>
-                    <li class="about-card">
-                        <span class="about-icon" aria-hidden="true">💻</span>
-                        <h3>Code</h3>
-                        <p>Je code aussi pour le plaisir, pour apprendre en construisant mes propres outils.</p>
-                    </li>
-                </ul>
             </div>
         </section>
 
@@ -574,22 +554,53 @@
             </script>
         </section>
 
-        <!-- <section id="hobbies">
-            <h2>Centres d'intérêt</h2>
-            <div id="hobbies-container" class="grid-container">
+        <section id="passions">
+            <h2>Passions</h2>
+            <div class="passions">
+                <ul class="about-cards">
+                    <li class="about-card">
+                        <span class="about-icon" aria-hidden="true">⚽</span>
+                        <h3>Football</h3>
+                        <p>15 ans de pratique, actuellement à Chartres-de-Bretagne. <br>
+                            Un sport collectif qui m'a appris la rigueur, la régularité et l'esprit d'équipe.
+                        </p>
+                    </li>
+                    <li class="about-card">
+                        <span class="about-icon" aria-hidden="true">⚙️</span>
+                        <h3>Automatisation</h3>
+                        <p>Dès qu'une tâche se répète, je cherche comment l'automatiser. <br>
+                            C'est la source de la plupart de mes projets.
+                        </p>
+                    </li>
+                    <li class="about-card">
+                        <span class="about-icon" aria-hidden="true">♟️</span>
+                        <h3>Échecs et stratégie</h3>
+                        <p>Échecs, jeux de société et jeux vidéo de stratégie : anticiper, planifier et optimiser avec des ressources limitées.</p>
+                    </li>
+                    <li class="about-card">
+                        <span class="about-icon" aria-hidden="true">💻</span>
+                        <h3>Code</h3>
+                        <p>Je code aussi pour le plaisir, pour apprendre en construisant mes propres outils.</p>
+                    </li>
+                </ul>
             </div>
-        </section> -->
+        </section>
 
         <section id="contact">
             <h2>Contactez-moi</h2>
-            <form id="contact-form">
+            <form id="contact-form" action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="access_key" value="d2222529-26bc-4f04-80dd-61b086dff580">
+                <input type="hidden" name="from_name" value="Portfolio Jules BERNARD">
+                <!-- Piège à robots : invisible pour les humains -->
+                <input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
+
                 <input type="text" id="name" name="name" placeholder="Votre nom" required>
                 <input type="email" id="email" name="email" placeholder="Votre email" required>
                 <input type="text" id="subject" name="subject" placeholder="Sujet" required>
-                <textarea id="content" name="content" placeholder="Votre message" rows="6" required></textarea>
+                <textarea id="content" name="message" placeholder="Votre message" rows="6" required></textarea>
                 <button type="submit">Envoyer</button>
             </form>
-            <div id="form-status"></div>
+            <div id="form-status" role="status" aria-live="polite"></div>
         </section>
     </main>
 
@@ -615,6 +626,51 @@
             document.getElementById(idFermer).addEventListener('click', () => modale.close());
         }
         brancherModale('.btn-project', 'modale-experience', 'detail-project', 'btn-fermer');
+
+        // Logo-burger : accessible au clavier, se referme après un clic sur un lien, en dehors du menu ou avec Échap
+        const burger = document.getElementById('burger-toggle');
+        const logoBurger = document.querySelector('.logo-burger');
+        burger.addEventListener('change', () => {
+            logoBurger.setAttribute('aria-expanded', burger.checked);
+            logoBurger.setAttribute('aria-label', burger.checked ? 'Fermer le menu' : 'Ouvrir le menu');
+        });
+        const fermerMenu = () => { if (burger.checked) { burger.checked = false; burger.dispatchEvent(new Event('change')); } };
+        logoBurger.addEventListener('keydown', e => {
+            if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); burger.checked = !burger.checked; burger.dispatchEvent(new Event('change')); }
+        });
+        document.querySelectorAll('.nav-menu a').forEach(a => a.addEventListener('click', fermerMenu));
+        document.addEventListener('click', e => { if (!e.target.closest('.nav-menu, .logo-burger, #burger-toggle')) fermerMenu(); });
+        document.addEventListener('keydown', e => { if (e.key === 'Escape') fermerMenu(); });
+
+        // Formulaire de contact : envoi sans recharger la page
+        const formulaire = document.getElementById('contact-form');
+        const statut = document.getElementById('form-status');
+
+        formulaire.addEventListener('submit', async e => {
+            e.preventDefault();
+            const bouton = formulaire.querySelector('button[type="submit"]');
+            bouton.disabled = true;
+            statut.className = '';
+            statut.textContent = 'Envoi en cours…';
+            try {
+                const reponse = await fetch(formulaire.action, {
+                    method: 'POST',
+                    headers: { Accept: 'application/json' },
+                    body: new FormData(formulaire)
+                });
+                const donnees = await reponse.json();
+                if (!reponse.ok || !donnees.success) throw new Error(donnees.message);
+                statut.textContent = "Merci, votre message est bien parti. Je vous réponds rapidement.";
+                statut.classList.add('ok');
+                formulaire.reset();
+            } catch (erreur) {
+                statut.textContent = "L'envoi a échoué. Vous pouvez m'écrire directement par mail.";
+                statut.classList.add('erreur');
+            } finally {
+                bouton.disabled = false;
+            }
+        });
+
     </script>
     <script type="module" src="./script.js"></script>
 </body>
